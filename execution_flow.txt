@@ -1,0 +1,37 @@
+AQUEST DOCUMENT FACILITA EL PASOS A REALITZAR DIVERSES ACCIONS
+
+- AFEGIR NOUS LLOCS A CIUTATS:
+    - Afegir a la taula 'places' el nou lloc amb la info necessaria
+    - Obtenir els horaris d'obertura i completar la taula 'schedules' amb la info
+    - Generar la afluencia amb el codi que es troba a 'create_db.ipynb' a l'apartat de 'GENERATE ATTENDANCE'
+
+
+
+GENERAR VISIT TIMINGS AND RATINGS
+- Seleccionar ciutats que ha visitat l'usuari
+- Seleccionar llocs que ha visitat de la ciutat
+- Asignar un rang de temps en que ha visitat la ciutat
+- En aquest rang afegir data de quan ha visitat llocs de la ciutat y les puntacions que li ha donat
+- Aplicar a la ciutat la mitja de les recomanacions amb un bias
+
+
+
+
+SETMANALMENT S'EXECUTA:
+    - 'openmeteo_API.py' -> Extreu de la API les dades climatiques de cada ciutat de la ultima setmana
+
+    - 'predict_weather.py' -> Predict del següent mes de les dades climatiques.
+
+MENSUALMENT S'EXECUTA:
+    - 'weather_fine_tuning.py' -> Reentrena els models de predicció climatica amb les ultimes dades mensuals
+
+
+MAGIC SQL QUERY
+
+select * from schedules
+where place_id = 29
+and day_of_week  = 1
+and STR_TO_DATE(CONCAT(start_date, '-2024'),'%d-%m-%Y') <= STR_TO_DATE(CONCAT('03-05', '-2024'),'%d-%m-%Y')
+and STR_TO_DATE(CONCAT(end_date, '-2024'),'%d-%m-%Y') >= STR_TO_DATE(CONCAT('03-05', '-2024'),'%d-%m-%Y')
+and opening_time <= TIME('00:00:00')
+and last_admission >= TIME('00:00:00') LIMIT 1;

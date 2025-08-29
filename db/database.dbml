@@ -1,0 +1,97 @@
+Table Definitions
+
+Table attendance {
+  place_id INT [primary key, not null]
+  day DATE [primary key, not null]
+  hour TIME [primary key, not null]
+  attendance INT [not null]
+}
+
+Table users {
+  user_id INT [primary key, not null]
+  username TEXT [not null]
+  password TEXT [not null]
+}
+
+Table place_ratings {
+  user_id INT [primary key, not null]
+  place_id INT [primary key, not null]
+  rating REAL [not null]
+}
+
+Table city_ratings {
+  user_id INT [primary key, not null]
+  city_id INT [primary key, not null]
+  rating REAL [not null]
+}
+
+Table weather {
+  date DATE [primary key, not null]
+  hour TIME [primary key, not null]
+  city_id INT [primary key, not null]
+  temperature_2m REAL [not null]
+  relative_humidity_2m INT [not null]
+  apparent_temperature REAL [not null]
+  precipitation REAL [not null]
+  rain REAL [not null]
+  snowfall REAL [not null]
+  weather_code INT [not null]
+  surface_pressure REAL [not null]
+  cloud_cover INT [not null]
+  cloud_cover_low INT [not null]
+  cloud_cover_mid INT [not null]
+  cloud_cover_high INT [not null]
+  wind_speed_10m REAL [not null]
+  wind_direction_10m INT [not null]
+  raining BOOLEAN [not null]
+  target_raining_tomorrow BOOLEAN [not null]
+  target_weather_code BOOLEAN [not null]
+}
+
+Table places {
+  place_id INT [primary key, not null]
+  name TEXT [not null]
+  city_id INT [not null]
+  latitude FLOAT [not null]
+  longitude FLOAT [not null]
+  type TEXT [not null]
+  attributes TEXT [not null]
+  environment TEXT [not null]
+  popularity TEXT [not null]
+  rain_friendly INT [not null]
+  duration FLOAT [not null]
+  summer_op TIME
+  summer_cl TIME
+  winter_op TIME
+  winter_cl TIME
+}
+
+Table regions {
+  region_id INT [primary key, not null]
+  region_name TEXT [not null]
+}
+
+Table weather_codes {
+  code INT [primary key, not null]
+  description TEXT [not null]
+}
+
+Table cities {
+  city_id INT [primary key, not null]
+  name TEXT [not null]
+  latitude FLOAT [not null]
+  longitude FLOAT [not null]
+  population INT [not null]
+  region_id INT [not null]
+  price_level INT [not null]
+  safety_level INT [not null]
+  cultural_attractions INT [not null]
+  nightlife INT [not null]
+  parks INT [not null]
+  beaches INT [not null]
+  shopping INT [not null]
+  public_transport_quality INT [not null]
+  eco_friendly INT [not null]
+  healthcare_quality INT [not null]
+}
+

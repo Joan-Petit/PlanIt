@@ -1,0 +1,46 @@
+QUERY PER SABER SI UN DIA EN CONCRET ESTA OBERT I EN QUIN HORARI
+------------------------------------------------------------------
+WITH excepciones AS (
+    SELECT *
+    FROM schedules
+    WHERE 
+        place_id = 10
+        AND status = 'Close'
+        AND STR_TO_DATE('24-06', '%d-%m') BETWEEN STR_TO_DATE(start_date, '%d-%m') AND STR_TO_DATE(end_date, '%d-%m')
+),
+horario_normal AS (
+    SELECT *
+    FROM schedules
+    WHERE 
+        place_id = 10
+        AND status = 'Open'
+        AND STR_TO_DATE('24-06', '%d-%m') BETWEEN STR_TO_DATE(start_date, '%d-%m') AND STR_TO_DATE(end_date, '%d-%m')
+        AND day_of_week = DAYOFWEEK(STR_TO_DATE('2025-06-24', '%Y-%m-%d')) - 1
+)
+SELECT 
+    CASE 
+        WHEN EXISTS (SELECT 1 FROM excepciones)
+        THEN 'CERRADO (excepción)'
+        ELSE 'ABIERTO (horario normal)'
+    END AS estado,
+    s.opening_time,
+    s.last_admission,
+    s.closing_time,
+    s.visit_duration
+FROM horario_normal s
+LIMIT 1;
+
+------------------------------------------------------------------
+
+cities per insertar després
+10,Berlin,52.5244,13.4105,3576873,2,4,5,5,4,4,1,5,5,5,5
+11,Sydney,-33.8678,151.2073,5312000,5,4,4,4,4,4,5,4,4,4,5
+12,Amsterdam,52.374,4.8897,872680,2,4,5,4,4,4,1,5,5,5,5
+13,Seoul,37.566,126.9784,9776000,3,4,4,5,4,3,1,5,5,4,4
+14,San Francisco,37.7749,-122.4194,815201,1,5,4,4,5,4,2,5,4,5,5
+15,Rome,41.8919,12.5113,2873000,2,3,4,5,4,3,1,4,4,4,4
+16,Vancouver,49.2497,-123.1193,675218,1,4,5,4,3,5,1,4,4,5,5
+17,Copenhagen,55.6759,12.5655,794128,2,4,5,4,3,5,1,4,5,5,5
+18,Munich,48.1374,11.5755,1472000,2,4,5,4,3,4,1,5,5,5,5
+19,Singapore,1.2897,103.8501,5638700,3,5,5,5,4,3,4,5,5,5,5
+20,Buenos Aires,-34.6131,-58.3772,2890000,4,3,3,4,4,3,2,4,3,3,4

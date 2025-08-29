@@ -1,0 +1,52 @@
+==== Entrenamiento del modelo ====
+Ciudad: london
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'surface_pressure', 'cloud_cover']
+Pesos Raining [0.5883036124077867, 3.3311412543973633]
+==== Entrenamiento del modelo ====
+Ciudad: london
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'surface_pressure', 'cloud_cover']
+Pesos Raining [0.5883036124077867, 3.3311412543973633]
+==== Entrenamiento del modelo ====
+Ciudad: london
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'surface_pressure', 'cloud_cover']
+Pesos Raining [0.5883036124077867, 3.3311412543973633]
+==== Entrenamiento del modelo ====
+Ciudad: losangeles
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'cloud_cover_low', 'cloud_cover']
+Pesos Raining [0.5239055342607777, 10.957829441201001]
+==== Entrenamiento del modelo ====
+Ciudad: losangeles
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'cloud_cover_low', 'cloud_cover']
+Pesos Raining [0.5239055342607777, 10.957829441201001]
+==== Entrenamiento del modelo ====
+Ciudad: madrid
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'cloud_cover_low', 'cloud_cover']
+Pesos Raining [0.5464529881203046, 5.881785114717403]
+==== Entrenamiento del modelo ====
+Ciudad: newyork
+Weather Code features: ['precipitation', 'cloud_cover_mid', 'rain', 'cloud_cover_low', 'cloud_cover']
+Pesos Raining [0.5824905095735543, 3.5306516627477325]
+==== Entrenamiento del modelo ====
+Ciudad: oslo
+Weather Code features: ['precipitation', 'cloud_cover_mid', 'rain', 'cloud_cover_low', 'snowfall']
+Pesos Raining [0.6175964227795144, 2.625915007370025]
+==== Entrenamiento del modelo ====
+Ciudad: paris
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'cloud_cover', 'surface_pressure']
+Pesos Raining [0.5873338287968618, 3.3625791797299893]
+==== Entrenamiento del modelo ====
+Ciudad: stockholm
+Weather Code features: ['precipitation', 'cloud_cover_mid', 'rain', 'snowfall', 'cloud_cover']
+Pesos Raining [0.5837651554281842, 3.4845345444901206]
+==== Entrenamiento del modelo ====
+Ciudad: tokyo
+Weather Code features: ['cloud_cover_mid', 'precipitation', 'rain', 'cloud_cover_low', 'cloud_cover']
+Pesos Raining [0.6070279698067005, 2.835838009928772]
+==== Entrenamiento del modelo ====
+Ciudad: barcelona
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'cloud_cover_low', 'cloud_cover']
+Pesos Raining [0.5603043872274641, 4.645635359116022]
+==== Entrenamiento del modelo ====
+Ciudad: barcelona
+Weather Code features: ['precipitation', 'rain', 'cloud_cover_mid', 'cloud_cover_low', 'cloud_cover']
+Pesos Raining [0.5603043872274641, 4.645635359116022]
